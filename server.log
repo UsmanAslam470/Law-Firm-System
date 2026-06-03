@@ -1,0 +1,5 @@
+
+> pak-lawfirm-db@1.0.0 start
+> node server.js
+
+Pak Lawfirm DB running at http://localhost:3000

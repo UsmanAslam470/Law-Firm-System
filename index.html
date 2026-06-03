@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pak Lawfirm DB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand-block">
+        <div class="brand-mark">PL</div>
+        <div>
+          <p class="eyebrow">Pakistani Litigation Suite</p>
+          <h1>Pak LawFirm</h1>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+        <a href="#expertises" class="nav-link" data-section="expertises">Expertises</a>
+        <a href="#users" class="nav-link" data-section="users">Users</a>
+        <a href="#clients" class="nav-link" data-section="clients">Clients</a>
+        <a href="#cases" class="nav-link" data-section="cases">Cases</a>
+        <a href="#diary" class="nav-link" data-section="diary">Case Diary</a>
+        <a href="#payment-desk" class="nav-link" data-section="payment-desk">Lawyer Portal</a>
+        <a href="#finances" class="nav-link" data-section="finances">Finances</a>
+      </nav>
+
+    </aside>
+
+    <main class="main-content">
+      <section class="hero-band" id="dashboard">
+        <div>
+          <p class="eyebrow">Live legal operations</p>
+          <h2>Complete legal practice management for Pakistani courts.</h2>
+          <p class="hero-copy">Manage lawyers, clients, court cases, daily peshis, interim orders, and financial ledgers from one organized workspace.</p>
+        </div>
+        <div class="quick-actions" aria-label="Quick actions">
+          <button class="icon-button" id="refreshBtn" title="Refresh database data">R</button>
+          <button class="primary-button" id="openCaseModal">Register Case</button>
+        </div>
+      </section>
+
+      <section class="metrics-grid" aria-label="Database metrics">
+        <article class="metric-tile">
+          <span>Active Cases</span>
+          <strong id="activeCaseCount">0</strong>
+        </article>
+        <article class="metric-tile">
+          <span>Registered Clients</span>
+          <strong id="clientCount">0</strong>
+        </article>
+        <article class="metric-tile">
+          <span>Hearings This Month</span>
+          <strong id="hearingCount">0</strong>
+        </article>
+        <article class="metric-tile">
+          <span>Outstanding PKR</span>
+          <strong id="outstandingAmount">0</strong>
+        </article>
+      </section>
+
+      <section class="workbench">
+        <div class="panel conflict-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Conflict screening</p>
+              <h3>Opposing Party Red Flag</h3>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="conflictInput">Search opposing party</label>
+            <input id="conflictInput" type="search" placeholder="e.g. Sara Khan, Ahmed Ali, LDA">
+          </div>
+          <div id="conflictResult" class="result-box neutral">Enter an opposing party to check against active clients.</div>
+        </div>
+
+        <div class="panel match-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Smart assignment</p>
+              <h3>Lawyer Expertise Match</h3>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="categorySelect">Case category</label>
+            <select id="categorySelect">
+              <option>Criminal</option>
+              <option>Civil</option>
+              <option>Corporate</option>
+              <option>Tax</option>
+              <option>Family</option>
+              <option>Constitutional</option>
+            </select>
+          </div>
+          <div id="matchResult" class="result-box success"></div>
+        </div>
+      </section>
+
+      <section class="content-section" id="expertises">
+        <div class="section-heading">
+          <div>
+            <h3>Expertise Master</h3>
+          </div>
+        </div>
+        <div class="cards-grid" id="expertiseCards"></div>
+      </section>
+
+      <section class="content-section" id="users">
+        <div class="section-heading">
+          <div>
+            <h3>Users and Staff Profiles</h3>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Full Name</th>
+                <th>Role</th>
+                <th>Expertise</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="clients">
+        <div class="section-heading">
+          <div>
+            <h3>Clients</h3>
+          </div>
+          <button class="primary-button" id="openClientModal">Register Client</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>CNIC</th>
+                <th>Phone</th>
+                <th>Profession</th>
+                <th>Address</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="cases">
+        <div class="section-heading">
+          <div>
+            <h3>Cases</h3>
+          </div>
+          <div class="filters">
+            <select id="courtFilter" aria-label="Filter by court">
+              <option value="All">All courts</option>
+            </select>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="All">All statuses</option>
+              <option>Active</option>
+              <option>Decided</option>
+              <option>Suspended</option>
+              <option>Archived</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case Index</th>
+                <th>Title</th>
+                <th>Court / Bench</th>
+                <th>Category</th>
+                <th>Opposing Party</th>
+                <th>Assigned Lawyer</th>
+                <th>Stage</th>
+              </tr>
+            </thead>
+            <tbody id="casesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="diary">
+        <div class="section-heading">
+          <div>
+            <h3>Case Diary and Daily Cause List</h3>
+          </div>
+        </div>
+        <div class="timeline" id="diaryTimeline"></div>
+      </section>
+
+      <section class="content-section" id="payment-desk">
+        <div class="section-heading">
+          <div>
+            <h3>Lawyer Portal</h3>
+          </div>
+          <div class="login-controls">
+            <select id="lawyerLogin" aria-label="Login as lawyer"></select>
+            <input id="lawyerPassword" type="password" placeholder="Password" aria-label="Lawyer password">
+            <button class="primary-button" id="loginLawyerBtn">Login</button>
+          </div>
+        </div>
+        <div id="lawyerSession" class="result-box neutral">Login as a lawyer to view and update your assigned cases.</div>
+        <h4 class="subheading">Assigned Hearings</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Current Date</th>
+                <th>Fixed For</th>
+                <th>New Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="lawyerHearingsTable"></tbody>
+          </table>
+        </div>
+        <h4 class="subheading">Assigned Payments</h4>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Client</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="lawyerPaymentsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="content-section" id="finances">
+        <div class="section-heading">
+          <div>
+            <h3>Financial Ledger</h3>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Case</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="financesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <dialog id="caseDialog">
+    <form class="case-form" id="caseForm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">New record</p>
+          <h3>Register Case</h3>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-dialog="caseDialog" title="Close">x</button>
+      </div>
+      <div class="form-grid">
+        <label>Client
+          <select name="clientId" id="modalClient"></select>
+        </label>
+        <label>Case Number
+          <input name="caseNumber" required placeholder="FAM-FC-120">
+        </label>
+        <label>Year
+          <input name="caseYear" type="number" min="2000" max="2100" value="2026" required>
+        </label>
+        <label>Case Title
+          <input name="caseTitle" required placeholder="Client VS Opposing Party">
+        </label>
+        <label>Court Tier
+          <select name="courtTier" id="modalCourt"></select>
+        </label>
+        <label>Category
+          <select name="caseCategory" id="modalCategory">
+            <option>Civil</option>
+            <option>Criminal</option>
+            <option>Corporate</option>
+            <option>Tax</option>
+            <option>Constitutional</option>
+            <option>Family</option>
+          </select>
+        </label>
+        <label>Opposing Party
+          <input name="opposingParty" required>
+        </label>
+        <label>Stage
+          <input name="stage" value="Writ Petition / Initial Filing">
+        </label>
+      </div>
+      <div class="case-estimate" id="caseEstimate">
+        <div>
+          <span>Recommended Lawyer</span>
+          <strong id="estimateLawyer">Select a category</strong>
+        </div>
+        <div>
+          <span>Opening Retainer</span>
+          <strong id="estimateRetainer">Rs 0</strong>
+        </div>
+        <div>
+          <span>First Hearing</span>
+          <strong id="estimateHearing">Auto scheduled after filing</strong>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button dialog-close" data-dialog="caseDialog">Cancel</button>
+        <button type="submit" class="primary-button">Save Case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="clientDialog">
+    <form class="case-form" id="clientForm">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">New record</p>
+          <h3>Register Client</h3>
+        </div>
+        <button class="icon-button dialog-close" type="button" data-dialog="clientDialog" title="Close">x</button>
+      </div>
+      <div class="form-grid">
+        <label>First Name
+          <input name="firstName" required placeholder="Ahmed">
+        </label>
+        <label>Last Name
+          <input name="lastName" required placeholder="Ali">
+        </label>
+        <label>CNIC
+          <input name="cnic" required pattern="[0-9]{5}-[0-9]{7}-[0-9]" placeholder="35201-1234567-1">
+        </label>
+        <label>Phone
+          <input name="phone" required placeholder="0300-1234567">
+        </label>
+        <label>Email
+          <input name="email" type="email" placeholder="client@example.com">
+        </label>
+        <label>Profession
+          <input name="profession" placeholder="Business Owner">
+        </label>
+        <label class="wide-field">Address
+          <input name="address" required placeholder="Gulberg III, Lahore">
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="ghost-button dialog-close" data-dialog="clientDialog">Cancel</button>
+        <button type="submit" class="primary-button">Save Client</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
